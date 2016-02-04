@@ -1,5 +1,3 @@
-# How to Gizmo: Creating a SimpleServer with a JSONService using MySQL
-
 In December 2015, the gophers at The New York Times open sourced a new microservice toolkit for the Go programming language called [Gizmo](open.blogs.nytimes.com/2015/12/17/introducing-gizmo/). This will be the first of several tutorials explaining how to to use the toolkit to its fullest capabilities. We’re going to walk through the process of using a Gizmo SimpleServer to create a very simple JSON service for managing [My Saved Items](http://open.blogs.nytimes.com/2015/12/17/introducing-gizmo/) for a single user on NYTimes.com.
 
 We’ll cover the following:
