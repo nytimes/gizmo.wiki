@@ -19,7 +19,7 @@ PRIMARY KEY (`user_id`, `url`)
 
 From here, let’s start by putting together a JSON file to configure our server and give it credentials for our MySQL server. In real life, this config file should probably be provisioned by a configuration management tool. In our case, we use [Puppet](https://puppetlabs.com/puppet/what-is-puppet) and [consul-template](https://github.com/hashicorp/consul-template) to dynamically populate our database server addresses. For now, let’s just hardcode it into our base directory. Here’s what our config.json file looks like:
 
-```json
+```javascript
 {
         “MySQL”: {
                 “User”: “db_user”,
@@ -27,7 +27,7 @@ From here, let’s start by putting together a JSON file to configure our server
                 “DBName”: “saveditems”,
                 “Host”: “localhost:3306”
         },
-“Server”: {
+        “Server”: {
                 “HTTPPort”: 8080,
                 “HTTPAccessLog”: “/var/log/nyt-saved-items-api-access.log”,
                 “Log”: “/var/log/nyt-saved-items-api.log”
