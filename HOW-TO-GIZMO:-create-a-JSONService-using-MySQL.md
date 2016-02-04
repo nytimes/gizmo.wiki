@@ -4,12 +4,12 @@ In December 2015, the gophers at The New York Times open sourced a new microserv
 
 We’ll cover the following:
 
-1. Configuring a Gizmo server with MySQL for persistence
-2. Creating the main.go file
-3. Creating the service.go file
-4. Creating a JSONEndpoint
-5. Testing a JSONEndpoint in a SimpleServer
-6. Creating a testable repository with sqliface
+1. [Configuring a Gizmo server with MySQL for persistence](#1-configuring-a-gizmo-server-with-mysql-for-persistence)
+2. [Creating the main.go file](#2-creating-the-maingo)
+3. [Creating the service.go file](#3-creating-the-servicego)
+4. [Creating a JSONEndpoint](#4-creating-a-jsonendpoint)
+5. [Testing a JSONEndpoint in a SimpleServer](#5-testing-a-jsonendpoint-in-a-simpleserver)
+6. [Creating a testable repository with sqliface](#6-creating-a-testable-repository-with-sqliface)
 
 ## 1. Configuring a Gizmo server with MySQL for persistence
 
