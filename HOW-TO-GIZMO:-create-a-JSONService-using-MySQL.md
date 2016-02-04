@@ -422,8 +422,6 @@ As you can see, we’re using [table-driven](https://github.com/golang/go/wiki/T
                         t.Errorf("expected response of \n%#v; got \n%#v", test.wantResp, got)
                 }
 
-                // ** THIS IS REQUIRED in order to run the test multiple times.
-                metrics.DefaultRegistry.UnregisterAll()
         }
 }
 ```
