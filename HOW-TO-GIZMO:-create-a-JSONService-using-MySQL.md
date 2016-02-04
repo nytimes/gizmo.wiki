@@ -26,16 +26,16 @@ From here, let’s start by putting together a JSON file to configure our server
 
 ```javascript
 {
-        “MySQL”: {
-                “User”: “db_user”,
-                “Pw”: “db_pw”,
-                “DBName”: “saveditems”,
-                “Host”: “localhost:3306”
+        "MySQL": {
+                "User”: "db_user",
+                "Pw": "db_pw",
+                "DBName": "saveditems",
+                "Host": "localhost:3306"
         },
-        “Server”: {
-                “HTTPPort”: 8080,
-                “HTTPAccessLog”: “/var/log/nyt-saved-items-api-access.log”,
-                “Log”: “/var/log/nyt-saved-items-api.log”
+        "Server": {
+                "HTTPPort": 8080,
+                "HTTPAccessLog": "/var/log/nyt-saved-items-api-access.log",
+                "Log": "/var/log/nyt-saved-items-api.log"
         }
 }
 ```
