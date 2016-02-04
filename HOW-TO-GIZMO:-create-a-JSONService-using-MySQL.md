@@ -2,7 +2,14 @@
 
 In December 2015, the gophers at The New York Times open sourced a new microservice toolkit for the Go programming language called [Gizmo](open.blogs.nytimes.com/2015/12/17/introducing-gizmo/). This will be the first of several tutorials explaining how to to use the toolkit to its fullest capabilities. We’re going to walk through the process of using a Gizmo SimpleServer to create a very simple JSON service for managing [My Saved Items](http://open.blogs.nytimes.com/2015/12/17/introducing-gizmo/) for a single user on NYTimes.com.
 
-We’ll cover the following: Configuring a Gizmo server with MySQL for persistence Creating the main.go file Creating the service.go file Creating a JSONEndpoint Testing a JSONEndpoint in a SimpleServer Creating a testable repository with sqliface
+We’ll cover the following:
+
+1. Configuring a Gizmo server with MySQL for persistence
+2. Creating the main.go file
+3. Creating the service.go file
+4. Creating a JSONEndpoint
+5. Testing a JSONEndpoint in a SimpleServer
+6. Creating a testable repository with sqliface
 
 ## 1. Configuring a Gizmo server with MySQL for persistence
 
@@ -37,7 +44,7 @@ From here, let’s start by putting together a JSON file to configure our server
 
 If you’re familiar with Gizmo, you may notice that this JSON object is the same structure as the gizmo/config.Config struct, which is meant to be a handy catchall struct for configuring Gizmo services like this one. It contains structs for MySQL and Gizmo’s server.Server, as well as MongoDB, Oracle, AWS’s S3, SNS and SQS, Kafka and Gorilla toolkit’s secure cookie. It also includes attributes for Graphite hosts and levelled logging. Having all these different types helps us reuse the struct for many services, which keeps developers from having to implement their own ‘config’ type structs for every project.
 
-Since we’re using the default server type, health check type and log level, we do not need to include configuration values for them. If HTTPPort is not passed, Gizmo will default to passing “:” as the address to server for net.Listen and allow the standard library to pick a port number. Log will default to an empty string, which will tell default to stderr, but if set Gizmo will set up logrus’ output to be a File from NYTimes’ [logrotate](https://github.com/NYTimes/logrotate) package. The logrotate File wraps an *os.File and listens for SIGHUPs from logrotated to signal that the current log file has been “rotated” and a new one is available. If HTTPAccessLog is left blank, no access logs will be created. By passing a value, an access log middleware will be added to the service and Apache style logs will be written to the given location with a logrotate wrapper.  
+Since we’re using the default server type, health check type and log level, we do not need to include configuration values for them. If HTTPPort is not passed, Gizmo will default to passing “:” as the address to server for net.Listen and allow the standard library to pick a port number. Log will default to an empty string, which will tell default to stderr, but if set Gizmo will set up logrus’ output to be a File from NYTimes’ [logrotate](https://github.com/NYTimes/logrotate) package. The logrotate File wraps an *os.File and listens for SIGHUPs from logrotated to signal that the current log file has been “rotated” and a new one is available. If HTTPAccessLog is left blank, no access logs will be created. By passing a value, an access log middleware will be added to the service and Apache style logs will be written to the given location with a logrotate wrapper.
 
 In this example, we’re using a JSON file. However, with Gizmo’s helper functions in the config package, we could very well load this information from environment variables or Consul’s key/value store.
 
@@ -152,7 +159,7 @@ func (s *SavedItemsService) JSONMiddleware(j server.JSONEndpoint) server.JSONEnd
 
                 // wrap our endpoint with an auth check (see func declaration below)
                 j = authCheck(j)
-        
+
                 // call the endpoint
                 code, res, err = j(r)
 
