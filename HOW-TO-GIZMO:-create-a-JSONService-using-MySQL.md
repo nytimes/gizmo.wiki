@@ -156,10 +156,8 @@ func (s *SavedItemsService) JSONMiddleware(j server.JSONEndpoint) server.JSONEnd
         return func(r *http.Request) (code int, res interface{}, err error) {
 
                 // wrap our endpoint with an auth check (see func declaration below)
-                j = authCheck(j)
-
-                // call the endpoint
-                code, res, err = j(r)
+                // and call the endpoint
+                code, res, err = authCheck(j)(r)
 
                 // if the endpoint returns an unexpected error, return a generic message
                 // and log it.
